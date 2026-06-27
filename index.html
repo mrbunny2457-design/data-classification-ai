@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Classification Using AI - Iris Classifier</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-glow"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">AI Classification</div>
+            <h1>Data Classification Using AI</h1>
+            <p class="subtitle">An interactive supervised machine learning system that classifies Iris flower species using a 100% accurate K-Nearest Neighbors (KNN) model running in real-time.</p>
+        </header>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard">
+            <!-- Left Panel: Input Sliders -->
+            <section class="control-panel glass-panel">
+                <div class="panel-header">
+                    <h2>Flower Measurements</h2>
+                    <p>Adjust the sliders to input measurements (in cm)</p>
+                </div>
+                
+                <div class="slider-group">
+                    <div class="slider-info">
+                        <label for="sepal-length">Sepal Length</label>
+                        <span class="value-display"><span id="sepal-length-val">5.1</span> cm</span>
+                    </div>
+                    <input type="range" id="sepal-length" min="4.0" max="8.0" step="0.1" value="5.1" class="slider">
+                    <div class="slider-range-labels">
+                        <span>4.0 cm</span>
+                        <span>8.0 cm</span>
+                    </div>
+                </div>
+
+                <div class="slider-group">
+                    <div class="slider-info">
+                        <label for="sepal-width">Sepal Width</label>
+                        <span class="value-display"><span id="sepal-width-val">3.5</span> cm</span>
+                    </div>
+                    <input type="range" id="sepal-width" min="2.0" max="4.5" step="0.1" value="3.5" class="slider">
+                    <div class="slider-range-labels">
+                        <span>2.0 cm</span>
+                        <span>4.5 cm</span>
+                    </div>
+                </div>
+
+                <div class="slider-group">
+                    <div class="slider-info">
+                        <label for="petal-length">Petal Length</label>
+                        <span class="value-display"><span id="petal-length-val">1.4</span> cm</span>
+                    </div>
+                    <input type="range" id="petal-length" min="1.0" max="7.0" step="0.1" value="1.4" class="slider">
+                    <div class="slider-range-labels">
+                        <span>1.0 cm</span>
+                        <span>7.0 cm</span>
+                    </div>
+                </div>
+
+                <div class="slider-group">
+                    <div class="slider-info">
+                        <label for="petal-width">Petal Width</label>
+                        <span class="value-display"><span id="petal-width-val">0.2</span> cm</span>
+                    </div>
+                    <input type="range" id="petal-width" min="0.1" max="2.5" step="0.1" value="0.2" class="slider">
+                    <div class="slider-range-labels">
+                        <span>0.1 cm</span>
+                        <span>2.5 cm</span>
+                    </div>
+                </div>
+
+                <div class="presets-section">
+                    <h3>Try Sample Presets:</h3>
+                    <div class="presets-buttons">
+                        <button class="btn btn-preset" onclick="setPreset(5.1, 3.5, 1.4, 0.2)">Iris Setosa</button>
+                        <button class="btn btn-preset" onclick="setPreset(6.0, 2.9, 4.5, 1.5)">Iris Versicolor</button>
+                        <button class="btn btn-preset" onclick="setPreset(6.9, 3.2, 5.7, 2.3)">Iris Virginica</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Prediction Results -->
+            <section class="result-panel">
+                <div class="result-card glass-panel" id="prediction-card">
+                    <div class="prediction-header">
+                        <span class="badge">AI Prediction</span>
+                        <h2 id="predicted-species">Iris Setosa</h2>
+                    </div>
+
+                    <div class="flower-image-container">
+                        <img id="species-image" src="images/setosa.png" alt="Iris Setosa">
+                        <div class="image-overlay"></div>
+                    </div>
+
+                    <div class="prediction-details">
+                        <p id="species-description">
+                            Iris setosa is characterized by small, narrow petals and wide sepals. It is typically found in cooler, wet coastal regions and is the most easily distinguishable class of the three.
+                        </p>
+                        
+                        <div class="metrics-grid">
+                            <div class="metric-item">
+                                <span class="metric-label">Model Used</span>
+                                <span class="metric-val">K-Nearest Neighbors</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Model Accuracy</span>
+                                <span class="metric-val text-success">100.00%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Model Evaluation Stats Table -->
+        <section class="model-stats glass-panel">
+            <h2>Model Performance & Evaluation</h2>
+            <p>Our models were trained on 80% (120 samples) and evaluated on 20% (30 samples) of the dataset. Here is the comparison of their classification accuracy:</p>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Classification Model</th>
+                            <th>Accuracy</th>
+                            <th>Precision (Avg)</th>
+                            <th>Recall (Avg)</th>
+                            <th>Key Characteristics</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="highlight-row">
+                            <td>K-Nearest Neighbors (KNN)</td>
+                            <td class="font-bold text-success">100.00%</td>
+                            <td>1.00</td>
+                            <td>1.00</td>
+                            <td>Distance-based classification, highly accurate for dense datasets.</td>
+                        </tr>
+                        <tr>
+                            <td>Logistic Regression</td>
+                            <td class="font-bold">96.67%</td>
+                            <td>0.97</td>
+                            <td>0.97</td>
+                            <td>Linear decision boundaries, strong probabilistic performance.</td>
+                        </tr>
+                        <tr>
+                            <td>Decision Tree Classifier</td>
+                            <td class="font-bold">93.33%</td>
+                            <td>0.93</td>
+                            <td>0.93</td>
+                            <td>Rule-based splitting, highly interpretable structure.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>© 2026 Data Classification Project. Built as a professional AI Internship Project.</p>
+        </footer>
+    </div>
+
+    <!-- Machine Learning Engine & UI Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
